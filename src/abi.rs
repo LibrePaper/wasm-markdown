@@ -1,9 +1,9 @@
-//! The eighteen exports a host calls, and nothing else.
+//! The exports a host calls, and nothing else.
 //!
 //! Each one wraps the shared implementation in `wasm_helpers::abi`.
 //! They are written out rather than generated because a `#[no_mangle]` export
 //! has to be compiled into the `cdylib` that ships and cannot be inherited from
-//! a dependency -- and because eighteen signatures you can read beat a macro
+//! a dependency -- and because signatures you can read beat a macro
 //! that writes them and reports its errors somewhere else.
 //!
 //! Two of these do nothing here. `set_today` is accepted and ignored, since

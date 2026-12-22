@@ -88,6 +88,7 @@ memory, calls, and reads the result back out.
 | `diagnostics` / `diagnostics_ptr` | what the compiler had to say, as JSON — `[]` for Markdown, which cannot fail; warnings for Quarto |
 | `draft(source, for_pandoc)` | the Markdown draft of a source and its line map, as JSON |
 | `compile_blocks(source)` | the document's top-level blocks as HTML with their source lines, as JSON |
+| `provenance_probe(request)` | takes `{main, texts, title, capture}` as JSON, returns `{html, emissions}`: the page `compile` gives, and for each piece of its text the file and UTF-8 byte range it came from. For editing the source through the page |
 | `failure_page(title)` | the diagnostics dressed as a document |
 | `title_of(source)` | the first level-one heading |
 | `add_file` / `clear_files` / `set_main` | the file map a document is compiled against |
