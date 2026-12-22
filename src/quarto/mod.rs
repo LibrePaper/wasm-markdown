@@ -726,6 +726,17 @@ pub fn draft(
     extras: &Extras,
     for_pandoc: bool,
 ) -> Draft {
+    observed_draft(source, path, files, extras, for_pandoc, |_, _, _| {})
+}
+
+pub fn observed_draft(
+    source: &str,
+    path: &str,
+    files: &dyn Fn(&str) -> Option<String>,
+    extras: &Extras,
+    for_pandoc: bool,
+    mut verbatim: impl FnMut(usize, &str, usize),
+) -> Draft {
     let main_lines: Vec<&str> = source
         .split('\n')
         .map(|l| l.strip_suffix('\r').unwrap_or(l))
@@ -913,8 +924,12 @@ pub fn draft(
                     }
                 }
                 tables::mark(&lines, i, &ctx, &mut out);
-                // Included text has no one-to-one source line.
-                out.push(&prose(&expanded, i, &mut ctx), mapped, (i, i));
+                let rendered = prose(&expanded, i, &mut ctx);
+                if mapped.is_some() && expanded == line && rendered == line && !line.contains('\n')
+                {
+                    verbatim(out.lines.len(), &at.file, at.line);
+                }
+                out.push(&rendered, mapped, (i, i));
             }
             i += 1;
             continue;

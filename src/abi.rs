@@ -187,3 +187,14 @@ pub extern "C" fn diagnostics() -> usize {
 pub extern "C" fn diagnostics_ptr() -> *const u8 {
     abi::diagnostics_ptr()
 }
+
+/// A page and where each piece of its text came from: `{main, texts, title,
+/// capture}` as JSON in, `{html, emissions}` or `{error}` out. See
+/// [`crate::provenance`].
+///
+/// # Safety
+/// `input` and `len` must describe UTF-8 written into this module.
+#[no_mangle]
+pub unsafe extern "C" fn provenance_probe(input: *const u8, len: usize) -> usize {
+    abi::answer(Ok(crate::provenance::answer(abi::text_at(input, len))))
+}
